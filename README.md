@@ -43,7 +43,7 @@ A production-ready Tiptap-based document editor that displays content as distinc
 git clone https://github.com/Sakshicodex/Pagination-Assignment.git
 
 # Navigate to project directory
-cd tiptap-pagination-editor
+cd Pagination-Assignment
 
 # Install dependencies
 npm install
