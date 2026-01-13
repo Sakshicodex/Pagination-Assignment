@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+:root {
+  --page-width: 816px;
+  --page-height: 1056px;
+  --content-width: 624px;
+  --content-height: 864px;
+  --margin: 96px;
+  --page-gap: 40px;
+  --background-color: #e5e7eb;
+  --page-color: #ffffff;
+}
+
+/* ============================================
+   EDITOR STYLES
+   ============================================ */
+
+/* Tiptap editor base styles */
+.ProseMirror {
+  outline: none;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+/* ============================================
+   CUSTOM PAGINATION STYLES
+   ============================================ */
+
+/* Editor with pagination enabled */
+.with-pagination {
+  background: white;
+}
+
+/* Placeholder styling */
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #9ca3af;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Headings */
+.ProseMirror h1 {
+  font-size: 24pt;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  margin-top: 1em;
+  line-height: 1.2;
+}
+
+.ProseMirror h2 {
+  font-size: 18pt;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  margin-top: 0.8em;
+  line-height: 1.3;
+}
+
+.ProseMirror h3 {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 0.4em;
+  margin-top: 0.6em;
+  line-height: 1.4;
+}
+
+/* Paragraphs */
+.ProseMirror p {
+  margin-bottom: 0.75em;
+}
+
+/* Lists */
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror li {
+  margin-bottom: 0.25em;
+}
+
+.ProseMirror li p {
+  margin-bottom: 0.25em;
+}
+
+/* Nested lists */
+.ProseMirror ul ul,
+.ProseMirror ol ol,
+.ProseMirror ul ol,
+.ProseMirror ol ul {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+/* Blockquotes */
+.ProseMirror blockquote {
+  border-left: 3px solid #d1d5db;
+  padding-left: 1em;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0.75em;
+  font-style: italic;
+  color: #4b5563;
+}
+
+/* Horizontal rule */
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #d1d5db;
+  margin: 1.5em 0;
+}
+
+/* Text alignment */
+.ProseMirror [style*="text-align: center"] {
+  text-align: center;
+}
+
+.ProseMirror [style*="text-align: right"] {
+  text-align: right;
+}
+
+.ProseMirror [style*="text-align: justify"] {
+  text-align: justify;
+}
+
+/* ============================================
+   PAGE CONTAINER STYLES (v2 Architecture)
+   ============================================ */
+
+/* Page container - represents a single page */
+.page-container {
+  position: relative;
+  background: var(--page-color);
+  box-sizing: border-box;
+}
+
+/* Page content area */
+.page-content-area {
+  position: relative;
+}
+
+/* Editor content wrapper */
+.editor-content-wrapper {
+  position: relative;
+}
+
+/* Editor content */
+.editor-content {
+  width: var(--content-width);
+  min-height: var(--content-height);
+}
+
+/* Page gap between pages */
+.page-gap {
+  background: var(--background-color);
+}
+
+/* Page number footer */
+.page-number {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Content continuation placeholder */
+.page-continuation {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* ============================================
+   MEASUREMENT CONTAINER (Hidden)
+   ============================================ */
+
+.content-measurer-container {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  left: -9999px !important;
+  top: 0 !important;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  /* Hide UI elements when printing */
+  .sticky,
+  [class*="toolbar"],
+  [class*="Toolbar"],
+  .pagination-gap,
+  .page-number-next,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset body and html */
+  html, body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  /* Editor container */
+  .with-pagination {
+    width: 8.5in !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 1in !important;
+    padding-right: 1in !important;
+  }
+
+  /* Page break elements - keep footers/headers visible */
+  .with-pagination .page-break {
+    page-break-after: always;
+  }
+
+  .with-pagination .page-break:last-child {
+    page-break-after: auto;
+  }
+
+  /* Hide the gap between pages */
+  .with-pagination .breaker .pagination-gap {
+    display: none !important;
+  }
+
+  /* Show headers and footers in print */
+  .with-pagination .page-header,
+  .with-pagination .page-footer {
+    display: flex !important;
+    width: calc(100% + 2in) !important;
+    margin-left: -1in !important;
+    padding-left: 1in !important;
+    padding-right: 1in !important;
+  }
+
+  .with-pagination .first-page-header {
+    display: flex !important;
+    width: calc(100% + 2in) !important;
+    margin-left: -1in !important;
+    padding-left: 1in !important;
+    padding-right: 1in !important;
+  }
+
+  /* Page spacer adjustments for print */
+  .with-pagination .page-spacer {
+    float: none !important;
+    margin-top: 0 !important;
+    page-break-after: always;
+  }
+
+  /* Ensure content flows properly */
+  .ProseMirror {
+    min-height: auto !important;
+  }
+
+  /* Page break handling for content */
+  .ProseMirror h1,
+  .ProseMirror h2,
+  .ProseMirror h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .ProseMirror p,
+  .ProseMirror li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* Avoid breaking inside certain elements */
+  .ProseMirror blockquote,
+  .ProseMirror ul,
+  .ProseMirror ol {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Page container becomes print page */
+  .page-container {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  /* Last page doesn't need page break after */
+  .page-container:last-child {
+    page-break-after: auto;
+  }
+}
+
+/* Print-specific header/footer styling */
+@media print {
+  .page-header .hf-left,
+  .page-header .hf-center,
+  .page-header .hf-right,
+  .page-footer .hf-left,
+  .page-footer .hf-center,
+  .page-footer .hf-right {
+    font-size: 9pt !important;
+    color: #666 !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* ============================================
+   SELECTION STYLING
+   ============================================ */
+
+.ProseMirror ::selection {
+  background: #b4d5fe;
+}
+
+.ProseMirror ::-moz-selection {
+  background: #b4d5fe;
+}
