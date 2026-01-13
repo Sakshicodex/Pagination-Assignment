@@ -40,7 +40,7 @@ A production-ready Tiptap-based document editor that displays content as distinc
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/tiptap-pagination-editor.git
+git clone https://github.com/Sakshicodex/tiptap-pagination-editor.git
 
 # Navigate to project directory
 cd tiptap-pagination-editor
@@ -51,7 +51,7 @@ npm install
 # Run development server
 npm run dev
 
-# Open http://localhost:3000
+
 ```
 
 ### Build for Production
@@ -384,6 +384,4 @@ Built by **Sakshi Mittal** for OpenSphere Full-Stack Intern Assignment
 
 ---
 
-## License
 
-MIT
