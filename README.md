@@ -8,7 +8,7 @@ A production-ready Tiptap-based document editor that displays content as distinc
 
 ## Live Demo
 
-🔗 **[Live Demo](https://your-vercel-url.vercel.app)** *(Update after deployment)*
+🔗 **[Live Demo](https://paginationassignment.vercel.app/)** 
 
 ---
 
