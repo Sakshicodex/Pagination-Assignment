@@ -40,7 +40,7 @@ A production-ready Tiptap-based document editor that displays content as distinc
 
 ```bash
 # Clone the repository
-git clone https://github.com/Sakshicodex/tiptap-pagination-editor.git
+git clone https://github.com/Sakshicodex/Pagination-Assignment.git
 
 # Navigate to project directory
 cd tiptap-pagination-editor
